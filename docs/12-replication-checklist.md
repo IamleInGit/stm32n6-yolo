@@ -36,6 +36,31 @@ yolo train model=yolov8n.pt data=D:\STM32N6\yolo-baseline\datasets\person128\per
 | :--- | :--- |
 | `best.pt` | mAP50 **0.575** / mAP50-95 0.340（13 张验证图，只能做相对比较） |
 
+> ⚠️ **这条路有天花板**：61 张图从零训 100 轮会严重过拟合（实测：对硬负样本狂出 138 个框、置信度 0.98）。
+> **推荐改用第 1.1 节的"预训练 + 微调"路线**，误检可降到 10 个框，召回还更高。
+
+---
+
+## 1.1 推荐路线：预训练 + 微调（替代 1.0 的从零训）
+
+```powershell
+yolo train model=yolov8n.pt data=person_v3.yaml `
+     imgsz=224 epochs=10 lr0=0.0001 lrf=0.01 `
+     freeze=10 mosaic=0.0 close_mosaic=0 batch=8 patience=10
+```
+
+| 参数 | 为什么 |
+| :--- | :--- |
+| `model=yolov8n.pt` | 预训练权重，不是随机初始化 |
+| `lr0=1e-4` | 默认 0.01 的 1/100，只做小修正 |
+| `epochs=10` | 轮数一多就过拟合 |
+| `freeze=10` | 冻结前 10 层骨干 |
+| `mosaic=0` | mosaic 会把负样本和正样本拼在一起，削弱"这是背景"的语义 |
+
+数据 = 61 张正样本 + 30 张自己拍的硬负样本（空标签）。详见 `04-baseline-pipeline.md` §8。
+
+**实测对比**：从零训 138 个误检框 / 召回 — ；预训练基线 14 框 / 31%；保守微调 **10 框 / 48%**。
+
 ---
 
 ## 2 导出 ONNX

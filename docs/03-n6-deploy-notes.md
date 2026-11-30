@@ -204,12 +204,12 @@ YOLOv8 对应 `AI_OBJDETECT_YOLOV8_PP_NB_CLASSES`。
 
 ---
 
-## 6 待验证项（等硬件到位后逐条打勾）
+## 6 验证项（2026-11-30 更新）
 
 - [x] `appli.hex` 未签名能否被 FSBL 接受并启动 —— ✅ 能，未签名直接跑
 - [x] 三个 `.stldr` 中哪个与板上 Flash 匹配 —— ✅ `BY25FQ128EL`（16 MB）
-- [ ] 实际帧率与单帧 NPU 耗时 —— 初步 4.29 FPS / 225 ms，偏慢待查
-- [ ] HyperRAM 真实基址与容量（§2.1 的不一致）
+- [x] 实际帧率与单帧 NPU 耗时 —— ✅ **98 ms/帧、10 FPS**（自研 YOLOv8n）；出厂 demo 的 225 ms 说明瓶颈在模型不在通路
+- [x] HyperRAM 真实基址与容量 —— ✅ 链接脚本 `EXTRAM 0x91000000 / 16 MB`；bss 4.29 MB 落在其中且实测可运行
 - [ ] `max_onchip_sram_size=1024KB` 与实际使用 1.75 MB 的关系（mpool 里有这个参数，但实际池是 1.75 MB）
 
 ---

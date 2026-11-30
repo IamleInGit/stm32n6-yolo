@@ -24,11 +24,14 @@
 | :--- | :--- | :--- |
 | 0. 环境 | 开发板、工具链、ST Edge AI 跑通 | ✅ 全部打通（CubeIDE 1.17 / CubeProgrammer 2.22 / ST Edge AI 4.1） |
 | 1. 基线 | PC 上跑通 YOLO 推理，固定数据集与指标 | ✅ mAP50 0.575 |
-| 2. 量化 | INT8 量化，量出精度损失 | ✅ 3.34 MB，mAP50 0.547 |
-| 3. 部署 | 模型转换、烧录，在板子上跑出第一帧结果 | ✅ **自训 YOLOv8n 上板：96 ms / 10 FPS** |
+| 2. 量化 | INT8 量化，量出精度损失 | ✅ 12.04 → 3.34 MB，mAP50 0.551（QInt8） |
+| 3. 部署 | 模型转换、烧录，在板子上跑出第一帧结果 | ✅ **YOLOv8n（预训练+微调）上板：98 ms / 10 FPS**（出厂 demo 225 ms / 4.29 FPS） |
 | 4. 实测 | 帧率、内存占用、功耗 | 🚧 已有帧率/耗时/CPU 占用；内存与功耗待系统测 |
 | 5. 优化 | 分辨率、算子替换、双缓冲 | 🚧 后处理已优化 44×，板端待测 |
 
+> **模型演进**（阶段 1~3 换过四代，详见 [04-baseline-pipeline.md](docs/04-baseline-pipeline.md) §7）：
+> 自训 61 张（mAP 0.575）→ 加随机负样本（更差）→ 加硬负样本（过拟合，误检 138 框）
+> → **预训练 COCO 权重 + 少量数据微调（误检 10 框、召回 48%，当前部署的就是这版）**。
 拆解与验收标准见 [docs/00-roadmap.md](docs/00-roadmap.md)，当前进展与交接见 [docs/08-handoff.md](docs/08-handoff.md)，
 时间排期见 [docs/10-plan.md](docs/10-plan.md)。
 
@@ -51,7 +54,7 @@ assets/     图片、波形、实测截图
 | 组件 | 版本 |
 | :--- | :--- |
 | 开发板 | 正点原子 ATK-CNN647B（STM32N647X0HxQ） |
-| 摄像头 | IMX335（已到货） |
+| 摄像头 | IMX335（已跑通，DCMIPP → NPU → LCD 全链路） |
 | STM32CubeIDE | 1.17.0（已装 `D:\ST`） |
 | STM32CubeProgrammer | 2.22.0（已装 `D:\ST`） |
 | ST Edge AI Core | 4.1.0（已装于 `D:\ST\STEdgeAI\4.1`） |
@@ -81,12 +84,12 @@ Train a YOLO detector, quantize it, and deploy it to the NPU on an STM32N6 — t
 
 | Phase | Content | Status |
 | :--- | :--- | :--- |
-| 0. Setup | Board, toolchain, ST Edge AI working | 🚧 PC side ready, ST tools pending |
+| 0. Setup | Board, toolchain, ST Edge AI working | ✅ CubeIDE 1.17 / CubeProgrammer 2.22 / ST Edge AI 4.1 |
 | 1. Baseline | YOLO inference on PC, fixed dataset and metrics | ✅ mAP50 0.575 |
-| 2. Quantize | INT8 quantization, measure accuracy loss | ✅ 3.34 MB, mAP50 0.547 |
-| 3. Deploy | Convert the model, flash it, get the first frame | 🚧 model & postprocess done, waiting on STEdgeAI |
-| 4. Measure | Frame rate, memory footprint, power | ⬜ needs hardware |
-| 5. Optimize | Resolution, operator replacement, double buffering | 🚧 postprocess 44× faster, on-board TBD |
+| 2. Quantize | INT8 quantization, measure accuracy loss | ✅ 12.04 → 3.34 MB, mAP50 0.551 |
+| 3. Deploy | Convert the model, flash it, get the first frame | ✅ **98 ms/frame, 10 FPS on board** (factory demo: 225 ms / 4.29 FPS) |
+| 4. Measure | Frame rate, memory footprint, power | 🚧 FPS/CPU done; memory and power pending |
+| 5. Optimize | Resolution, operator replacement, double buffering | 🚧 postprocess 44× faster; 320-px comparison pending |
 
 Details and acceptance criteria: [docs/00-roadmap.md](docs/00-roadmap.md). Handoff: [docs/08-handoff.md](docs/08-handoff.md).
 
