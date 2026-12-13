@@ -64,6 +64,8 @@ assets/     图片、波形、实测截图
 
 **路线与记录**：[路线图](docs/00-roadmap.md) · [三周排期](docs/10-plan.md) · [术语入门](docs/11-concepts.md) · [踩坑记录](docs/09-pitfalls.md) · [交接摘要](docs/08-handoff.md)
 
+**项目复盘**：[**完整流程复盘**](docs/14-retrospective.md)（五阶段 + 四个关键决策 + 教训 + 如果重来一次）
+
 **复刻流程**：[复刻清单](docs/12-replication-checklist.md)（训练 → 量化 → 模型转换 → 烧录 → 验收，10 个环节）
 
 **实测报告**：[内存实测](docs/13-memory-report.md)（Flash/RAM/NPU/HyperRAM 全量数据 + 栈水位实测）
