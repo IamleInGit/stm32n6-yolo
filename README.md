@@ -26,7 +26,7 @@
 | 1. 基线 | PC 上跑通 YOLO 推理，固定数据集与指标 | ✅ mAP50 0.575 |
 | 2. 量化 | INT8 量化，量出精度损失 | ✅ 12.04 → 3.34 MB，mAP50 0.551（QInt8） |
 | 3. 部署 | 模型转换、烧录，在板子上跑出第一帧结果 | ✅ **YOLOv8n（预训练+微调）上板：98 ms / 10 FPS**（出厂 demo 225 ms / 4.29 FPS） |
-| 4. 实测 | 帧率、内存占用、功耗 | 🚧 已有帧率/耗时/CPU 占用；内存与功耗待系统测 |
+| 4. 实测 | 帧率、内存占用、功耗 | 🚧 帧率/CPU/**内存已完成**（见 [内存报告](docs/13-memory-report.md)）；**功耗待测**（缺仪器） |
 | 5. 优化 | 分辨率、算子替换、双缓冲 | 🚧 后处理已优化 44×，板端待测 |
 
 > **模型演进**（阶段 1~3 换过四代，详见 [04-baseline-pipeline.md](docs/04-baseline-pipeline.md) §7）：
@@ -65,6 +65,8 @@ assets/     图片、波形、实测截图
 **路线与记录**：[路线图](docs/00-roadmap.md) · [三周排期](docs/10-plan.md) · [术语入门](docs/11-concepts.md) · [踩坑记录](docs/09-pitfalls.md) · [交接摘要](docs/08-handoff.md)
 
 **复刻流程**：[复刻清单](docs/12-replication-checklist.md)（训练 → 量化 → 模型转换 → 烧录 → 验收，10 个环节）
+
+**实测报告**：[内存实测](docs/13-memory-report.md)（Flash/RAM/NPU/HyperRAM 全量数据 + 栈水位实测）
 
 **深度记录**（实测数据与逐项验证）：[资产盘点](docs/01-assets.md) · [环境细节](docs/02-env-setup.md) · [Flash/SRAM 地图](docs/03-n6-deploy-notes.md) · [基线](docs/04-baseline-pipeline.md) · [量化](docs/05-quantization.md) · [固件解码](docs/06-firmware-decode.md) · [部署手册](docs/07-deployment-runbook.md) · [交接](docs/08-handoff.md)
 
